@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Offers - Baker Co.</title>
+    <style>
+        /* Reuse your existing header/footer styles */
+        body {
+            background-color: #fff8f0;
+            font-family: Arial, sans-serif;
+        }
+        
+        header {
+            background: #d9a7a7;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header .logo {
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+        }
+        
+        header a {
+            text-decoration: none;
+            color: white;
+            margin: 0 15px;
+            font-size: 1rem;
+        }
+        
+        header a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Offers Page Specific Styles */
+        .offers-hero {
+            background: linear-gradient(rgba(217, 167, 167, 0.9), rgba(217, 167, 167, 0.9));
+            text-align: center;
+            padding: 60px 20px;
+            color: #633d3d;
+        }
+        
+        .offers-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .offer-tag {
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .offers-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .offer-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .offer-card.hot::before {
+            content: "HOT";
+            position: absolute;
+            top: 15px;
+            left: -30px;
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 35px;
+            transform: rotate(-45deg);
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        .offer-card.new::before {
+            content: "NEW";
+            position: absolute;
+            top: 15px;
+            left: -30px;
+            background: #4ecdc4;
+            color: white;
+            padding: 8px 35px;
+            transform: rotate(-45deg);
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        .offer-header {
+            background: #d9a7a7;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .offer-content {
+            padding: 25px;
+        }
+        
+        .offer-content h3 {
+            color: #633d3d;
+            margin: 0 0 15px 0;
+            font-size: 1.5rem;
+        }
+        
+        .offer-price {
+            font-size: 2rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .offer-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        .offer-features li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .offer-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+        
+        .offer-button {
+            background: #633d3d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .offer-button:hover {
+            background: #815757;
+        }
+        
+        .countdown {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            border-top: 2px dashed #d9a7a7;
+            font-size: 0.9rem;
+        }
+        
+        .countdown-timer {
+            font-size: 1.3rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        
+        .coupon-code {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .coupon-code span {
+            font-family: monospace;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+        
+        .offer-badges {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .badge {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .badge.free-ship { background: #4ecdc4; color: white; }
+        .badge.limited { background: #ffd166; color: #333; }
+        .badge.popular { background: #ff9a8b; color: white; }
+        
+        footer {
+            background: #d9a7a7;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+        
+        .offer-ribbon {
+            width: 150px;
+            height: 150px;
+            overflow: hidden;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+        }
+        
+        .offer-ribbon span {
+            position: absolute;
+            display: block;
+            width: 225px;
+            padding: 8px 0;
+            background-color: #ff6b6b;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            transform: rotate(45deg);
+            top: 35px;
+            right: -45px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html"><div class="logo">BAKER CO.</div></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html">Products</a>
+            <a href="about.html">About Us</a>
+            <a href="offers.html"> Offers</a>
+            <a href="contact.html">Contact</a>
+            <a href="recipies.html">Recipes</a>
+            <a href="loginpage.html">Login</a>
+        </nav>
+    </header>
+
+    <section class="offers-hero">
+        <div class="offer-tag">LIMITED TIME OFFERS</div>
+        <h1>🎁 Sweet Deals Await You!</h1>
+        <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Don't miss these exclusive bakery offers. Hurry, they won't last long!</p>
+    </section>
+
+    <div class="offers-container">
+        <h2 style="text-align: center; color: #633d3d; font-size: 2.5rem; margin-bottom: 20px;">Today's Best Deals</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">Click on any offer to claim your discount</p>
+        
+        <div class="offers-grid">
+            
+            <!-- Offer 1 -->
+            <div class="offer-card hot">
+                <div class="offer-ribbon"><span>MOST POPULAR</span></div>
+                <div class="offer-header">
+                    <h2>🎯 Flash Sale</h2>
+                    <p>Ends in: <span class="countdown-timer" id="timer1">23:59:59</span></p>
+                </div>
+                <div class="offer-content">
+                    <div class="offer-badges">
+                        <span class="badge free-ship">FREE SHIPPING</span>
+                        <span class="badge limited">LIMITED TIME</span>
+                    </div>
+                    
+                    <h3>Baker's Special Combo</h3>
+                    <div class="offer-price">
+                        $29.99 <span class="original-price">$49.99</span>
+                    </div>
+                    <p>Get our complete cookie collection at 40% OFF!</p>
+                    
+                    <div class="coupon-code">
+                        Use code: <span>FLASH40</span>
+                    </div>
+                    
+                    <ul class="offer-features">
+                        <li>2 Dozen Assorted Cookies</li>
+                        <li>Free Decorative Tin</li>
+                        <li>Recipe E-Book Included</li>
+                        <li>Free Nationwide Shipping</li>
+                        <li>Gift Message Option</li>
+                    </ul>
+                    
+                    <a href="place order.html">
+                        <button class="offer-button">
+                            🛒 GRAB THIS DEAL
+                        </button>
+                    </a>
+                </div>
+                <div class="countdown">
+                    <p>⏰ <strong>Hurry!</strong> Only 15 bundles left at this price</p>
+                </div>
+            </div>
+
+            <!-- Offer 2 -->
+            <div class="offer-card new">
+                <div class="offer-header" style="background: #4ecdc4;">
+                    <h2>📦 Subscription Box</h2>
+                    <p>Monthly Delights</p>
+                </div>
+                <div class="offer-content">
+                    <div class="offer-badges">
+                        <span class="badge popular">BEST VALUE</span>
+                    </div>
+                    
+                    <h3>Cookie of the Month Club</h3>
+                    <div class="offer-price">
+                        $19.99/month <span class="original-price">$29.99</span>
+                    </div>
+                    <p>Fresh cookies delivered to your door every month!</p>
+                    
+                    <ul class="offer-features">
+                        <li>New Flavors Every Month</li>
+                        <li>Free Shipping Always</li>
+                        <li>Exclusive Recipes</li>
+                        <li>Cancel Anytime</li>
+                        <li>First Month 50% OFF</li>
+                    </ul>
+                    
+                    <a href="subscription.html">
+                        <button class="offer-button" style="background: #4ecdc4;">
+                            📅 START SUBSCRIPTION
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Offer 3 -->
+            <div class="offer-card">
+                <div class="offer-header" style="background: #ffd166;">
+                    <h2>👋 Welcome Offer</h2>
+                    <p>For New Customers</p>
+                </div>
+                <div class="offer-content">
+                    <h3>First Order Discount</h3>
+                    <div class="offer-price">
+                        25% OFF
+                    </div>
+                    <p>Welcome to Baker Co.! Enjoy 25% off your first order</p>
+                    
+                    <div class="coupon-code">
+                        Use code: <span>WELCOME25</span>
+                    </div>
+                    
+                    <ul class="offer-features">
+                        <li>Valid on first purchase</li>
+                        <li>Minimum order: $15</li>
+                        <li>Combine with free shipping</li>
+                        <li>Valid for 30 days</li>
+                    </ul>
+                    
+                    <a href="projectaict.html">
+                        <button class="offer-button" style="background: #ffd166; color: #333;">
+                            🎉 CLAIM YOUR DISCOUNT
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Offer 4 -->
+            <div class="offer-card">
+                <div class="offer-header" style="background: #ff9a8b;">
+                    <h2>🎄 Holiday Special</h2>
+                    <p>Festive Season</p>
+                </div>
+                <div class="offer-content">
+                    <div class="offer-badges">
+                        <span class="badge limited">SEASONAL</span>
+                    </div>
+                    
+                    <h3>Christmas Cookie Tin</h3>
+                    <div class="offer-price">
+                        $34.99 <span class="original-price">$49.99</span>
+                    </div>
+                    <p>Perfect holiday gift with festive cookies!</p>
+                    
+                    <ul class="offer-features">
+                        <li>Festive Themed Cookies</li>
+                        <li>Reusable Decorative Tin</li>
+                        <li>Free Gift Wrapping</li>
+                        <li>Personalized Card</li>
+                        <li>Free Shipping</li>
+                    </ul>
+                    
+                    <a href="projectaict.html">
+                        <button class="offer-button" style="background: #ff9a8b;">
+                            🎁 ORDER GIFT TIN
+                        </button>
+                    </a>
+                </div>
+                <div class="countdown">
+                    <p>📅 Order by Dec 18 for Christmas delivery</p>
+                </div>
+            </div>
+
+            <!-- Offer 5 -->
+            <div class="offer-card">
+                <div class="offer-header" style="background: #a29bfe;">
+                    <h2>🎂 Birthday Special</h2>
+                    <p>Celebrate with Us!</p>
+                </div>
+                <div class="offer-content">
+                    <h3>Free Birthday Cookies</h3>
+                    <div class="offer-price">
+                        FREE
+                    </div>
+                    <p>Get free cookies on your birthday month!</p>
+                    
+                    <ul class="offer-features">
+                        <li>6 Free Birthday Cookies</li>
+                        <li>With any purchase</li>
+                        <li>Special Birthday Card</li>
+                        <li>Valid during birthday month</li>
+                    </ul>
+                    
+                    <a href="contact.html">
+                        <button class="offer-button" style="background: #a29bfe;">
+                            🎈 CLAIM BIRTHDAY GIFT
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Offer 6 -->
+            <div class="offer-card">
+                <div class="offer-header" style="background: #55efc4;">
+                    <h2>👥 Group Order</h2>
+                    <p>Perfect for Offices</p>
+                </div>
+                <div class="offer-content">
+                    <h3>Corporate Discount</h3>
+                    <div class="offer-price">
+                        15% OFF + Free Delivery
+                    </div>
+                    <p>Special rates for corporate orders</p>
+                    
+                    <ul class="offer-features">
+                        <li>Orders above $100</li>
+                        <li>Free Delivery</li>
+                        <li>Custom Packaging</li>
+                        <li>Invoice Provided</li>
+                    </ul>
+                    
+                    <a href="projectaict.html">
+                        <button class="offer-button" style="background: #55efc4; color: #333;">
+                            💼 CONTACT FOR QUOTE
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <section style="background: #f9e4e4; padding: 50px 20px; text-align: center; margin-top: 50px;">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h2 style="color: #633d3d;">📬 Never Miss a Deal!</h2>
+            <p>Subscribe to our newsletter and get exclusive offers delivered to your inbox.</p>
+            
+            <form id="newsletterForm" style="margin-top: 20px;">
+                <input type="email" id="newsletterEmail" placeholder="Your email address" required 
+                       style="padding: 12px; width: 70%; border: 2px solid #d9a7a7; border-radius: 5px; font-size: 1rem;">
+                <button type="button" onclick="subscribeNewsletter()" 
+                        style="background: #633d3d; color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-size: 1rem; margin-left: 10px;">
+                    Subscribe
+                </button>
+            </form>
+            
+            <p style="font-size: 0.9rem; color: #666; margin-top: 15px;">
+                We respect your privacy. Unsubscribe at any time.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Baker Co. | <a href="#" style="color: white;">Privacy Policy</a> | <a href="#" style="color: white;">Terms of Service</a></p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">All offers are subject to availability. Baker Co. reserves the right to modify or cancel offers at any time.</p>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function startCountdown(elementId, hours) {
+            const element = document.getElementById(elementId);
+            let time = hours * 60 * 60; // Convert hours to seconds
+            
+            setInterval(() => {
+                const h = Math.floor(time / 3600);
+                const m = Math.floor((time % 3600) / 60);
+                const s = time % 60;
+                
+                element.textContent = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                
+                if (time <= 0) {
+                    element.textContent = "OFFER EXPIRED";
+                    element.style.color = "#999";
+                }
+                time--;
+            }, 1000);
+        }
+        
+        // Start countdowns
+        startCountdown('timer1', 24); // 24 hours
+        
+        // Newsletter Subscription
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && email.includes('@')) {
+                alert(`🎉 Thank you for subscribing with ${email}! You'll receive our next offer soon.`);
+                document.getElementById('newsletterEmail').value = '';
+                
+                // Add to localStorage (simulated)
+                localStorage.setItem('subscribed', 'true');
+                localStorage.setItem('subscriberEmail', email);
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+        
+        // Check if returning visitor
+        window.onload = function() {
+            const visitedBefore = localStorage.getItem('visitedOffers');
+            if (!visitedBefore) {
+                localStorage.setItem('visitedOffers', 'true');
+                // Show welcome message
+                setTimeout(() => {
+                    alert("🎊 Welcome to our Offers page! Don't forget to check the Flash Sale - it ends soon!");
+                }, 1000);
+            }
+        };
+        
+        // Add animation to cards on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Apply to all offer cards
+        document.querySelectorAll('.offer-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s, transform 0.5s';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

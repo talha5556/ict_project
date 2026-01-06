@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipes - Bakery</title>
+    <style>
+          body {
+            background-color: #fff8f0;
+        }
+
+         header {
+    background: #d9a7a7;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header a {
+    text-decoration: none;
+    color: white;
+    margin:  15px;
+    font-size: 1rem;
+}
+header a:hover {
+    text-decoration: underline;
+}
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+        .recipe {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #ffe4e4;
+            border-radius: 8px;
+        }
+        .recipe img {
+            width: 150px;
+            height: 150px;
+            border-radius: 8px;
+        }
+        .recipe:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .content {
+            flex-grow: 1;
+        }
+        .content h2 {
+            font-size: 24px;
+            color: #b76060;
+            margin: 0 0 10px 0;
+        }
+        .content p {
+            margin: 0;
+            line-height: 1.6;
+        }
+        footer {
+            background-color: #d8a5a6;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html"><div class="logo">BAKER CO.</div></a>
+        <nav>
+            <a href="index.html">Products</a>
+            <a href="about.html">About Us</a>
+            <a href="offers.html">Offers</a>
+            <a href="contact.html">Contact</a>
+            <a href="recipies.html">Recipes</a>
+            <a href="loginpage.html">login</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1 style="color: #633d3d; padding: 40px 0 0 0 ; font-size: 3rem;"> <center>Get to know our recipes</center></h1>
+        <h3 style="color: #633d3d;"><center>"Cookies made with pure love"</center></h3>
+    </section>
+    <div class="container">
+        <div class="recipe">
+            <img src="cookieimg4.png" alt="Chocolate Cookies">
+            <div class="content">
+                <h2>Chocolate Cookies</h2>
+                <p>"Indulge in the ultimate chocolate delight with our Chocolate Cookies. These are made using rich cocoa, butter, and a touch of vanilla to create the perfect balance of flavor. Whether paired with milk or enjoyed on their own, these cookies are a treat for every chocolate lover.".</p>
+            </div>
+        </div>
+        <div class="recipe">
+            <img src="cookieimg5.png" alt="Legendary Wheat Biscuits">
+            <div class="content">
+                <h2>Legendary Wheat Biscuits</h2>
+                <p>"Experience the wholesome goodness of our Legendary Wheat Biscuits. Made with high-quality whole wheat flour and a hint of honey, these biscuits are a healthy yet flavorful snack. Perfect for tea time or a quick bite on the go!"</p>
+      
+            </div>
+        </div>
+        <div class="recipe">
+            <img src="cookieimg6.png" alt="Grandma's recipe pretzels">
+            <div class="content">
+                <h2>Grandma's recipe pretzels</h2>
+                <p>"Step back in time with Grandma's Recipe Pretzels, crafted with love and tradition. These soft and chewy delights have a golden crust, sprinkled with coarse salt, making them perfect for both sweet and savory cravings. A timeless treat for everyone!"
+
+                </p>
+               
+            </div>
+        </div>
+        <div class="recipe">
+            <img src="cookieimg7.png" alt="cookie">
+            <div class="content">
+                <h2>Sweet french pastries</h2>
+                <p>"Transport yourself to a Parisian café with our Sweet French Pastries. Made with layers of buttery dough and a touch of sweetness, these pastries are light, flaky, and irresistibly delicious. Ideal for breakfast or a sophisticated dessert.".</p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        &copy; 2024 Bakery. All Rights Reserved.
+    </footer>
+</body>
+</html>

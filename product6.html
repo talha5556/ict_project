@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bakery Product Details</title>
+  <style>
+    body {
+      background-color: #fff8f0;
+    }
+
+    header {
+      background: #d9a7a7;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      font-size: 1.5rem;
+      color: white;
+      font-weight: bold;
+    }
+
+    header a {
+      text-decoration: none;
+      color: white;
+      margin: 15px;
+      font-size: 1rem;
+    }
+
+    header a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      padding: 50px;
+    }
+
+    .product-details {
+      text-align: center;
+    }
+
+    .product-details img {
+      width: 300px;
+    }
+
+    .product-details h2 {
+      color: #5b3c38;
+      font-size: 28px;
+    }
+
+    .product-details p {
+      font-size: 18px;
+      color: #6d4c47;
+    }
+
+    .product-details button {
+      background-color: #5b3c38;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .product-details button:hover {
+      background-color: #a06662;
+    }
+
+    .additional-info {
+      margin: 50px auto;
+      max-width: 800px;
+      text-align: left;
+    }
+
+    .additional-info h3 {
+      color: #5b3c38;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .additional-info ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .additional-info ul li {
+      font-size: 16px;
+      color: #6d4c47;
+      margin-bottom: 10px;
+    }
+
+    .additional-info ul li::before {
+      content: "✔ ";
+      color: #a06662;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #5b3c38;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #f3d6d0;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html"><div class="logo">BAKER CO.</div></a>
+    <nav>
+      <a href="index.html">Products</a>
+            <a href="about.html">About Us</a>
+            <a href="offers.html">Offers</a>
+            <a href="contact.html">Contact</a>
+            <a href="recipies.html">Recipes</a>
+            <a href="loginpage.html">login</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="product-details">
+      <img src="cookiep6.png" alt="Butter Shortbread">
+      <h2>Butter Shortbread</h2>
+      <p>Rich and buttery shortbread cookies.</p>
+      <p><strong>Price:</strong> $12.99</p>
+      <a href="place order.html"><button>Place Order</button></a>
+    </div>
+  </div>
+
+  <div class="additional-info">
+    <h3>Ingredients</h3>
+    <ul>
+      <li>Flour</li>
+      <li>Honey</li>
+      <li>Butter</li>
+      <li>Yeast</li>
+      <li>Salt</li>
+    </ul>
+    <div class="table">
+            <table border="1">
+          <h2> <b>  Nutrition table </b></h2>
+          <h3> Serving size : 1 cookie(28g)</h3>
+          <tr><th> <b> Nutrition information</b></th><td>quantity</td></tr>
+          <tr><th> calories</th><td> 111g</td> </tr>
+          <tr> <th> cholesterol</th><TD>13mg</TD></tr>
+          <tr> <th> sodium</th><TD> 44mg</TD></tr>
+          <tr> <th> carbohydrates</th><TD> 11g</TD></tr>
+          <tr> <th> protein</th><TD> 4g</TD></tr>
+          <tr> <th> sugar</th><TD> 13g</TD></tr>
+          
+        </table>
+        </div>
+
+    <h3>Additional Options</h3>
+    <ul>
+      <li>Gluten-free pretzels available</li>
+      <li>Custom packaging for gifts</li>
+      <li>Available in packs of 6, 12, and 24</li>
+      <li>Choose your preferred flavors (Plain, Salted, Chocolate)</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 BAKER CO. | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+  </footer>
+</body>
+</html>
